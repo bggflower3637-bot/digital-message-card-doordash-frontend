@@ -316,6 +316,18 @@ const handleInternalCreate = async () => {
 formData.append("email", targetEmail);
 formData.append("recipientEmail", targetEmail);
 
+formData.append("senderGender", senderGender);
+formData.append("voiceMode", voiceMode);
+formData.append("voiceStyle", voiceStyle);
+formData.append("tone", tone);
+
+console.log("VOICE DEBUG:", {
+  senderGender,
+  voiceMode,
+  voiceStyle,
+  tone
+});
+
 console.log("Sending email to:", targetEmail);
 
     formData.append("inputMode", inputMode);
@@ -939,6 +951,7 @@ Message: Happy Birthday Sarah! Wishing you a beautiful day.`}
 }
 
 export default App;
+
 
 
 
