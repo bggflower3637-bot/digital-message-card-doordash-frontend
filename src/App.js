@@ -1,4 +1,4 @@
-ï»¿import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./App.css";
 
 const API_BASE =
@@ -258,7 +258,7 @@ const res = await fetch(`${API_BASE}/polish-message`, {
       }
 
       setGeneratedMessage(data.message);
-      setStatusMsg("Message ready âœ¨");
+      setStatusMsg("Message ready ?");
     } catch (error) {
       console.error(error);
       setStatusMsg(error.message || "Failed to generate message.");
@@ -294,7 +294,7 @@ const res = await fetch(`${API_BASE}/polish-message`, {
   setInputMode("exact");
   setCustomText(orderMessage);
   setSituation(orderMessage);
-  setGeneratedMessage(orderMessage);
+  setGeneratedMessage("");
 
   setStatusMsg("Order info filled. Review it, then create the video.");
 };
@@ -318,14 +318,22 @@ formData.append("recipientEmail", targetEmail);
 
 console.log("Sending email to:", targetEmail);
 
+    formData.append("inputMode", inputMode);
     formData.append("message", finalMessage);
-formData.append("text", finalMessage);
-formData.append("customText", finalMessage);
-formData.append("situation", finalMessage);
+    formData.append("finalMessage", finalMessage);
+
+    if (inputMode === "exact") {
+      formData.append("customText", customText.trim());
+      formData.append("situation", "");
+    } else {
+      formData.append("customText", "");
+      formData.append("situation", situation.trim());
+    }
 
 formData.append("messageData", JSON.stringify({
       mode,
       tone,
+      inputMode,
       senderName,
       recipientName,
       recipientEmail,
@@ -452,7 +460,7 @@ const res = await fetch(`${API_BASE}/create-checkout-session`, {
         <div className="badge">AI Talking Message</div>
         <h1>Not sure what to say?</h1>
         <p className="subtitle">
-          Say a few words. Weâ€™ll turn them into a beautiful talking video message.
+          Say a few words. We’ll turn them into a beautiful talking video message.
         </p>
       </section>
 
@@ -636,7 +644,7 @@ Message: Happy Birthday Sarah! Wishing you a beautiful day.`}
             className={`modeCard mode-quick ${mode === "quick" ? "active" : ""}`}
             onClick={() => setMode("quick")}
           >
-            <div className="modeTitle">Quick Video â€” $4.99</div>
+            <div className="modeTitle">Quick Video — $4.99</div>
             <div className="modeDesc">Text or voice input. We add voice, music, and video.</div>
           </button>
 
@@ -645,7 +653,7 @@ Message: Happy Birthday Sarah! Wishing you a beautiful day.`}
             className={`modeCard mode-photo ${mode === "photo" ? "active" : ""}`}
             onClick={() => setMode("photo")}
           >
-            <div className="modeTitle">Photo Video â€” $9.99</div>
+            <div className="modeTitle">Photo Video — $9.99</div>
             <div className="modeDesc">Upload a photo for a talking photo video.</div>
           </button>
 
@@ -654,7 +662,7 @@ Message: Happy Birthday Sarah! Wishing you a beautiful day.`}
             className={`modeCard mode-character ${mode === "character" ? "active" : ""}`}
             onClick={() => setMode("character")}
           >
-            <div className="modeTitle">Character Video â€” $9.99</div>
+            <div className="modeTitle">Character Video — $9.99</div>
             <div className="modeDesc">Choose a ready-made character for the video.</div>
           </button>
         </div>
@@ -770,7 +778,7 @@ Message: Happy Birthday Sarah! Wishing you a beautiful day.`}
                   onClick={finishVoiceRecording}
                   aria-label="Stop recording"
                 >
-                  â– 
+                  ¦
                 </button>
 
                 <div className="voiceWaveBars active">
@@ -830,7 +838,7 @@ Message: Happy Birthday Sarah! Wishing you a beautiful day.`}
               className="createBtn createBtn-generate"
               onClick={handlePolishMessage}
             >
-              âœ¨ Make My Message Beautiful
+              ? Make My Message Beautiful
             </button>
           </>
         )}
@@ -846,7 +854,7 @@ Message: Happy Birthday Sarah! Wishing you a beautiful day.`}
               onChange={(e) => setCustomText(e.target.value)}
             />
             <p className="note">
-              Weâ€™ll use your exact words in the video without rewriting them.
+              We’ll use your exact words in the video without rewriting them.
             </p>
           </>
         )}
@@ -931,6 +939,7 @@ Message: Happy Birthday Sarah! Wishing you a beautiful day.`}
 }
 
 export default App;
+
 
 
 
